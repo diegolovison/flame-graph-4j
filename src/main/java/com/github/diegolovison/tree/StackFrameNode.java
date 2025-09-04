@@ -31,4 +31,9 @@ public class StackFrameNode {
     public StackFrameNode getParent() {
         return parent;
     }
+
+    @Override
+    public String toString() {
+        return this.data.getTitle() + "(" + this.data.getWidth() + ")";
+    }
 }
