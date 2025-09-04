@@ -177,3 +177,8 @@ public class HtmlParserTest {
         }
     }
 }
+```
+
+# Credit
+* [async-profiler](https://github.com/async-profiler/async-profiler)
+  * The HTML generated from `async-profiler` has a code that was ported to `HtmlParser.java`
