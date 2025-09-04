@@ -21,10 +21,7 @@ public class FlameGraphGenerator {
 
     public FlameGraphGenerator(String[] cpool) {
         this.CPOOL = cpool;
-        this.levels = new ArrayList<>(129);
-        for (int h = 0; h < 129; h++) {
-            this.levels.add(new ArrayList<>());
-        }
+        this.levels = new ArrayList<>();
     }
 
     private String getColor(int[] p) {
@@ -46,7 +43,20 @@ public class FlameGraphGenerator {
 
         String details = detailsBuilder.length() > 0 ? detailsBuilder.substring(2) : "";
         String title = CPOOL[(key >>> 3)];
-        this.levels.get(this.level0).add(new FlameGraphData(this.level0, this.left0, this.width0, getColor(PALETTE[key & 7]), title, details));
+        levels().add(new FlameGraphData(this.level0, this.left0, this.width0, getColor(PALETTE[key & 7]), title, details));
+    }
+
+    private List<FlameGraphData> levels() {
+        if (this.level0 == this.levels.size()) {
+            int new_capacity = this.levels.size() * 2;
+            if (new_capacity == 0) {
+                new_capacity = 1;
+            }
+            for (int i = 0; i < new_capacity; i++) {
+                this.levels.add(new ArrayList<>());
+            }
+        }
+        return this.levels.get(this.level0);
     }
 
     public void u(int key, int width, Boolean inln, String c1, Integer integer) {
