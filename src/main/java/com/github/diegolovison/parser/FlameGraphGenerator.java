@@ -13,9 +13,9 @@ public class FlameGraphGenerator {
     };
 
     private final String[] CPOOL;
-    private int level0;
-    private int left0;
-    private int width0;
+    private long level0;
+    private long left0;
+    private long width0;
     private final List<List<FlameGraphData>> levels;
     private final Random random = new Random();
 
@@ -30,14 +30,14 @@ public class FlameGraphGenerator {
         return String.format("#%06x", p[0] + colorVariant);
     }
 
-    public void f(int key, int level, int left, int width, Boolean inln, String c1, Integer integer) {
+    public void f(int key, long level, long left, long width, Boolean inln, String c1, Long v) {
         this.level0 = level;
         this.left0 += left;
         if (width != 0) {
             this.width0 = width;
         }
         StringBuilder detailsBuilder = new StringBuilder();
-        if (integer != null) detailsBuilder.append(", int=").append(integer);
+        if (v != null) detailsBuilder.append(", int=").append(v);
         if (c1 != null) detailsBuilder.append(", c1='").append(c1).append("'");
         if (inln != null) detailsBuilder.append(", inln=").append(inln);
 
@@ -56,15 +56,15 @@ public class FlameGraphGenerator {
                 this.levels.add(new ArrayList<>());
             }
         }
-        return this.levels.get(this.level0);
+        return this.levels.get((int) this.level0);
     }
 
-    public void u(int key, int width, Boolean inln, String c1, Integer integer) {
-        f(key, this.level0 + 1, 0, width, inln, c1, integer);
+    public void u(int key, long width, Boolean inln, String c1, Long v) {
+        f(key, this.level0 + 1, 0, width, inln, c1, v);
     }
 
-    public void n(int key, int width, Boolean inln, String c1, Integer integer) {
-        f(key, this.level0, this.width0, width, inln, c1, integer);
+    public void n(int key, long width, Boolean inln, String c1, Long v) {
+        f(key, this.level0, this.width0, width, inln, c1, v);
     }
 
     public List<List<FlameGraphData>> getLevels() {

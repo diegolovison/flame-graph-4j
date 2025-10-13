@@ -53,12 +53,12 @@ public class FlameGraphStackTreeBuilder {
     private FlameGraphData findParent(FlameGraphData child, List<FlameGraphData> potentialParents) {
         if (potentialParents == null) return null;
 
-        int childLeft = child.getLeft();
-        int childRight = child.getLeft() + child.getWidth();
+        long childLeft = child.getLeft();
+        long childRight = child.getLeft() + child.getWidth();
 
         for (FlameGraphData parentCandidate : potentialParents) {
-            int parentLeft = parentCandidate.getLeft();
-            int parentRight = parentCandidate.getLeft() + parentCandidate.getWidth();
+            long parentLeft = parentCandidate.getLeft();
+            long parentRight = parentCandidate.getLeft() + parentCandidate.getWidth();
 
             if (parentLeft <= childLeft && parentRight >= childRight) {
                 return parentCandidate;

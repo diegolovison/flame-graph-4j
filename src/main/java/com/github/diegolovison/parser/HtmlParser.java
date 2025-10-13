@@ -51,25 +51,25 @@ public class HtmlParser {
             switch (function) {
                 case "f":
                     if (trimmedArgs.size() < 3) continue;
-                    int level = Integer.parseInt(trimmedArgs.get(1));
-                    int left = Integer.parseInt(trimmedArgs.get(2));
-                    int width = trimmedArgs.size() > 3 && !trimmedArgs.get(3).isEmpty() ? Integer.parseInt(trimmedArgs.get(3)) : 0;
+                    long level = Long.parseLong(trimmedArgs.get(1));
+                    long left = Long.parseLong(trimmedArgs.get(2));
+                    long width = trimmedArgs.size() > 3 && !trimmedArgs.get(3).isEmpty() ? Long.parseLong(trimmedArgs.get(3)) : 0;
                     Boolean inln = trimmedArgs.size() > 4 && !trimmedArgs.get(4).isEmpty() ? !"0".equals(trimmedArgs.get(4)) : null;
                     String c1 = trimmedArgs.size() > 5 ? trimmedArgs.get(5) : null;
-                    Integer integer = trimmedArgs.size() > 6 && !trimmedArgs.get(6).isEmpty() ? Integer.parseInt(trimmedArgs.get(6)) : null;
-                    generator.f(key, level, left, width, inln, c1, integer);
+                    Long v = trimmedArgs.size() > 6 && !trimmedArgs.get(6).isEmpty() ? Long.parseLong(trimmedArgs.get(6)) : null;
+                    generator.f(key, level, left, width, inln, c1, v);
                     break;
                 case "u":
                 case "n":
-                    int uWidth = trimmedArgs.size() > 1 && !trimmedArgs.get(1).isEmpty() ? Integer.parseInt(trimmedArgs.get(1)) : 0;
+                    long uWidth = trimmedArgs.size() > 1 && !trimmedArgs.get(1).isEmpty() ? Long.parseLong(trimmedArgs.get(1)) : 0;
                     Boolean uInln = trimmedArgs.size() > 2 && !trimmedArgs.get(2).isEmpty() ? !"0".equals(trimmedArgs.get(2)) : null;
                     String uC1 = trimmedArgs.size() > 3 ? trimmedArgs.get(3) : null;
-                    Integer uInteger = trimmedArgs.size() > 4 && !trimmedArgs.get(4).isEmpty() ? Integer.parseInt(trimmedArgs.get(4)) : null;
+                    Long uV = trimmedArgs.size() > 4 && !trimmedArgs.get(4).isEmpty() ? Long.parseLong(trimmedArgs.get(4)) : null;
 
                     if ("u".equals(function)) {
-                        generator.u(key, uWidth, uInln, uC1, uInteger);
+                        generator.u(key, uWidth, uInln, uC1, uV);
                     } else {
-                        generator.n(key, uWidth, uInln, uC1, uInteger);
+                        generator.n(key, uWidth, uInln, uC1, uV);
                     }
                     break;
                 default:
